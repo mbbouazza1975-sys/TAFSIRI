@@ -43,3 +43,12 @@ Ce fichier trace ce qui a été vérifié, avec quelle source et quand. Chaque s
 ### Reste à faire
 - Relecture par un imam ou un enseignant de lecture Warsh (priorité).
 - Mot à mot : glose volontairement littérale ; quelques mots admettent plusieurs sens selon les exégètes (ex. 81:6 *sujjirat*, 81:17 *'as'asa*, 90:2 *hillun*), les deux sens sont alors indiqués.
+
+## 7 décembre 2026 — Analyse complète par sourate (pilote : sourate 87 Al-Aʿlā)
+
+- Nouveau module « Analyse complète » (bouton sur la page de la sourate, contenu chargé à la demande) : Pour aujourd'hui · Dictionnaire du chamelier · Interprétations des exégètes · Hadiths · Contexte · Sources. Fichiers : `src/components/FullAnalysisModal.tsx`, `src/data/fullAnalysis/`.
+- Règle : chaque analyse contient la rubrique « Que nous dit Allah, à notre époque, à travers cette sourate ? ».
+- Sourate 87 : 41 mots du chamelier (Maqāyīs, Mufradāt, Lisān ; 32 Certain, 7 Probable, 2 À vérifier), 12 questions / 91 avis (Ṭabarī, Ibn Kathīr, Qurṭubī, Rāzī, Ibn ʿĀshūr ; textes OpenITI), 10 hadiths (sunnah.com), 8 points « pour aujourd'hui ».
+- Contrôles : 41/41 citations du dictionnaire et 91/91 citations des exégètes retrouvées mot pour mot dans les sources ; 41/41 mots présents dans le texte Warsh du verset ; 19 versets Warsh = Hafs.
+- Relecture indépendante (agent vérificateur, sources lues avant le brouillon) : 22 corrections appliquées (2 bloquantes : préférence d'ar-Rāzī mal placée v.14/15 ; étymologie d'aflaḥa présentée comme établie), dont 8 numéros de page.
+- Reste à faire : pages à confirmer sur édition imprimée ; relecture par un enseignant ; sourates suivantes par lots.
