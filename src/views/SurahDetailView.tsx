@@ -43,6 +43,7 @@ import { getYouthExegesisForSurah, getVerseYouthInsight } from '../data/contempo
 import { SurahHeaderCartouche } from '../components/SurahHeaderCartouche';
 import { QuranicRosette } from '../components/QuranicRosette';
 import { ContinuousMushafView } from '../components/ContinuousMushafView';
+import { FullAnalysisLauncher } from '../components/FullAnalysisModal';
 
 interface SurahDetailViewProps {
   surah: Surah;
@@ -482,6 +483,8 @@ export const SurahDetailView: React.FC<SurahDetailViewProps> = ({
               {surah.etAujourdhui || surah.valeur || "Trois versets, un plan de vie complet. Ton temps s'écoule à chaque seconde et ne revient pas : la seule question est ce que tu y mets."}
             </p>
           </section>
+
+          <FullAnalysisLauncher surahId={surah.id} surahName={surah.nameTranslit} />
 
           {/* Section 4: Tajwîd Legend Pills */}
           <div className="surface flex flex-wrap gap-2 p-3 text-[11px] font-bold">

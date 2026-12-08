@@ -67,7 +67,7 @@ export const FullAnalysisModal: React.FC<Props> = ({ isOpen, onClose, surahId, s
   const verses: number[] = data ? Array.from(new Set<number>(data.chamelier.map(e => e.verse))).sort((a, b) => a - b) : [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center sm:p-4 bg-black/60" onClick={onClose}>
+    <div className="fixed inset-0 z-[200] flex items-stretch sm:items-center justify-center sm:p-4 bg-black/60" onClick={onClose}>
       <div
         className="relative w-full sm:max-w-3xl h-full sm:h-auto sm:max-h-[92vh] flex flex-col bg-[#FAF6EC] dark:bg-[#121E18] text-[#14332A] dark:text-[#FAF6EC] sm:rounded-3xl border border-[#C9A24B]/40 shadow-2xl overflow-hidden"
         onClick={e => e.stopPropagation()}
