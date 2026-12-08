@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, BookOpen, Compass, Scale, ScrollText, Sun, Library, Loader2 } from 'lucide-react';
 import { loadFullAnalysis, FULL_ANALYSIS_READY } from '../data/fullAnalysis';
 import type { FullAnalysis, Certitude } from '../data/fullAnalysis/types';
@@ -66,7 +67,8 @@ export const FullAnalysisModal: React.FC<Props> = ({ isOpen, onClose, surahId, s
 
   const verses: number[] = data ? Array.from(new Set<number>(data.chamelier.map(e => e.verse))).sort((a, b) => a - b) : [];
 
-  return (
+  // Rendu dans <body> : la fenêtre passe au-dessus de la barre de navigation fixe.
+  return createPortal(
     <div className="fixed inset-0 z-[200] flex items-stretch sm:items-center justify-center sm:p-4 bg-black/60" onClick={onClose}>
       <div
         className="relative w-full sm:max-w-3xl h-full sm:h-auto sm:max-h-[92vh] flex flex-col bg-[#FAF6EC] dark:bg-[#121E18] text-[#14332A] dark:text-[#FAF6EC] sm:rounded-3xl border border-[#C9A24B]/40 shadow-2xl overflow-hidden"
@@ -240,7 +242,8 @@ export const FullAnalysisModal: React.FC<Props> = ({ isOpen, onClose, surahId, s
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
