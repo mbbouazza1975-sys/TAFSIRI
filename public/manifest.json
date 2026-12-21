@@ -34,5 +34,15 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ]
 }

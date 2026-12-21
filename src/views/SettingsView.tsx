@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Settings, Download, Trash2, Smartphone, HardDrive, Volume2, Type, Check, RefreshCw, Upload, Sparkles, Palette, ExternalLink, Copy, Globe } from 'lucide-react';
+import { Settings, Download, Trash2, Smartphone, HardDrive, Volume2, Type, Check, RefreshCw, Upload, Sparkles, Palette, Copy, Globe, Share2 } from 'lucide-react';
 import { UserSettings, UserProgress } from '../types';
 import { WARSH_RECITERS, getSurahAudioUrl } from '../data/reciters';
 import { clearAudioCache, getAllCachedAudios, exportUserData, importUserData } from '../services/storage';
@@ -27,13 +27,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [importMessage, setImportMessage] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const sharedAppUrl = "https://ais-pre-ob5ypvtzkwap543nvzuhdm-298830929278.europe-west2.run.app";
-  const devAppUrl = "https://ais-dev-ob5ypvtzkwap543nvzuhdm-298830929278.europe-west2.run.app";
+  // L'adresse où l'appli est réellement ouverte (Netlify, AI Studio…) : jamais un lien figé qui peut expirer.
+  const appUrl = window.location.origin + '/';
 
-  const handleCopyUrl = (url: string, key: string) => {
-    navigator.clipboard.writeText(url);
+  const handleCopyUrl = async (url: string, key: string) => {
+    try { await navigator.clipboard.writeText(url); } catch { return; }
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2500);
+  };
+
+  const handleShareApp = async () => {
+    const data = {
+      title: "Hifz Warsh — Juz 'Amma",
+      text: "Mémoriser et comprendre le Juz 'Amma en lecture Warsh : audio, tajwîd et quiz. Gratuit, fonctionne hors-ligne.",
+      url: appUrl,
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
+    }
+    handleCopyUrl(appUrl, 'shared');
   };
 
   useEffect(() => {
@@ -152,91 +164,38 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
           <div>
             <h2 className="text-base font-extrabold text-[#14332A] dark:text-[#FAF6EC]">
-              Adresses URL & Mise à Jour de l'Application
+              Partager & mettre à jour l'application
             </h2>
             <p className="text-xs text-stone-500 dark:text-stone-400">
-              Retrouvez les liens officiels de votre application et forcez la mise à jour si le cache de votre navigateur affiche une ancienne version.
+              Envoyez le lien à vos proches, ou forcez la mise à jour si une ancienne version s'affiche.
             </p>
           </div>
         </div>
 
-        {/* URLs Box */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {/* Card 1: Shared Published App */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#14332A]/5 to-[#C9A24B]/10 dark:from-[#1F4D3D]/30 dark:to-[#14332A]/20 border-2 border-[#C9A24B]/40 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#14332A]">
-                URL Publiée (Partagée)
-              </span>
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                En ligne
-              </span>
-            </div>
-            <p className="text-xs font-bold text-[#14332A] dark:text-[#FAF6EC]">
-              Lien public pour vos utilisateurs et votre mobile :
-            </p>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 font-mono text-[11px] text-stone-700 dark:text-stone-300 break-all select-all">
-              {sharedAppUrl}
-            </div>
-            <div className="flex items-center gap-2 pt-1">
-              <button
-                onClick={() => handleCopyUrl(sharedAppUrl, 'shared')}
-                className="flex-1 py-1.5 px-3 rounded-xl bg-[#C9A24B] text-[#14332A] text-xs font-bold hover:bg-[#d8b056] transition-all flex items-center justify-center gap-1.5 shadow-xs"
-              >
-                {copiedKey === 'shared' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedKey === 'shared' ? 'Lien copié !' : 'Copier l\'adresse'}</span>
-              </button>
-              <a
-                href={sharedAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-1.5 px-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-bold hover:bg-stone-200 flex items-center gap-1"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Ouvrir</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Card 2: Development Preview App */}
-          <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200">
-                URL Preview (Développement)
-              </span>
-              <span className="text-xs font-semibold text-blue-500 dark:text-blue-400">
-                Mises à jour instantanées
-              </span>
-            </div>
-            <p className="text-xs font-bold text-[#14332A] dark:text-[#FAF6EC]">
-              Lien direct de prévisualisation de travail :
-            </p>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 font-mono text-[11px] text-stone-700 dark:text-stone-300 break-all select-all">
-              {devAppUrl}
-            </div>
-            <div className="flex items-center gap-2 pt-1">
-              <button
-                onClick={() => handleCopyUrl(devAppUrl, 'dev')}
-                className="flex-1 py-1.5 px-3 rounded-xl bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs font-bold hover:bg-stone-300 transition-all flex items-center justify-center gap-1.5"
-              >
-                {copiedKey === 'dev' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedKey === 'dev' ? 'Lien copié !' : 'Copier l\'adresse'}</span>
-              </button>
-              <a
-                href={devAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-1.5 px-3 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-bold hover:bg-stone-200 flex items-center gap-1"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Ouvrir</span>
-              </a>
-            </div>
+        {/* Lien public de l'application : toujours l'adresse réelle où elle est ouverte */}
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-[#14332A]/5 to-[#C9A24B]/10 dark:from-[#1F4D3D]/30 dark:to-[#14332A]/20 border-2 border-[#C9A24B]/40 space-y-3">
+          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#14332A]">
+            Lien à partager
+          </span>
+          <p className="font-mono text-xs break-all text-[#14332A] dark:text-[#FAF6EC]">{appUrl}</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={handleShareApp}
+              className="flex-1 min-w-[150px] py-2.5 rounded-xl bg-[#14332A] text-[#FAF6EC] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#1F4D3D] transition-all"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>Partager l'application</span>
+            </button>
+            <button
+              onClick={() => handleCopyUrl(appUrl, 'shared')}
+              className="flex-1 min-w-[150px] py-2.5 rounded-xl border-2 border-[#C9A24B] text-[#14332A] dark:text-[#FAF6EC] font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-[#C9A24B]/10 transition-all"
+            >
+              {copiedKey === 'shared' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedKey === 'shared' ? 'Lien copié !' : "Copier l'adresse"}</span>
+            </button>
           </div>
         </div>
 
-        {/* Cache Invalidation & Force Update Box */}
         <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300/70 dark:border-amber-900/50 space-y-3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="space-y-1">

@@ -8,11 +8,9 @@
     <meta property="og:title" content="Juz 'Amma Warsh - Mémorisation du Coran" />
     <meta property="og:description" content="Application PWA complète de mémorisation du Coran (Hifz) pour le Juz 'Amma (sourates 78 à 114) selon la récitation Warsh 'an Nâfi', avec audio hors-ligne, tajwîd et quiz." />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo/hifz-warsh-partage.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#14332A" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,17 +19,12 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Google Fonts: Amiri Quran, Amiri, Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-[#FAF6EC] dark:bg-[#121A16] text-[#14332A] dark:text-[#EAE6DB] antialiased selection:bg-[#C9A24B]/30 min-h-screen">
     <div id="root" class="min-h-screen flex flex-col"></div>
     <script>
       // Automatic cache purge whenever build version updates
-      var CURRENT_BUILD = "v2026-09-19-build8";
+      var CURRENT_BUILD = "v2026-12-21-build9";
       var savedBuild = localStorage.getItem("warsh_build_ver");
       if (savedBuild !== CURRENT_BUILD) {
         localStorage.setItem("warsh_build_ver", CURRENT_BUILD);

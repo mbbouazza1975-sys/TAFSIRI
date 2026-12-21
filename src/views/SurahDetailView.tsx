@@ -313,7 +313,7 @@ export const SurahDetailView: React.FC<SurahDetailViewProps> = ({
               </span>
             </div>
             <p className="text-white/80 truncate text-xs font-semibold">
-              {surah.nameTranslation} · {surah.versesCount} versets
+              {surah.nameFrench} · {surah.versesCount} versets
             </p>
           </div>
 
@@ -962,7 +962,7 @@ export const SurahDetailView: React.FC<SurahDetailViewProps> = ({
                   <ChevronUp size={12} className="opacity-60" />
                 </p>
                 <p className="text-stone-500 dark:text-stone-400 truncate text-[11px] font-semibold">
-                  Verset {isCurrentSurahPlaying && currentVerseNumber ? currentVerseNumber : 1} · {surah.nameTranslit} ({surah.nameTranslation})
+                  Verset {isCurrentSurahPlaying && currentVerseNumber ? currentVerseNumber : 1} · {surah.nameTranslit} ({surah.nameFrench})
                 </p>
               </button>
 

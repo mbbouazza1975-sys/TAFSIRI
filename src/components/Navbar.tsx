@@ -51,20 +51,17 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18">
           {/* Logo and Brand */}
-          <div
+          <button
+            type="button"
             id="brand-logo-button"
-            role="button"
-            tabIndex={0}
             onClick={() => onTabChange('catalog')}
-            onKeyDown={e => e.key === 'Enter' && onTabChange('catalog')}
-            className="flex items-center gap-3.5 cursor-pointer select-none group"
+            aria-label="Hifz Warsh — retour au catalogue"
+            className="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer select-none group text-left min-w-0"
           >
-            <div className="w-12 h-12 bg-gradient-to-br from-[#E5BE64] via-[#C9A24B] to-[#997328] rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-[#E5BE64]/40">
-              <span className="font-quran text-3xl font-black text-[#14332A] drop-shadow-xs">عمّ</span>
-            </div>
+            <img src="/icon.svg" alt="" width={48} height={48} className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-[#E5BE64]/40" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-black text-xl tracking-normal font-sans text-[#FAF6EC] flex items-center gap-1.5">
+                <span className="font-black text-lg sm:text-xl tracking-normal font-sans whitespace-nowrap text-[#FAF6EC] flex items-center gap-1.5">
                   <span className="text-[#C9A24B]">Juz</span> 'Amma
                 </span>
                 <span className="text-[11px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-md bg-[#C9A24B] text-[#14332A] shadow-xs">
@@ -73,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
               <p className="text-xs text-[#FAF6EC]/85 font-medium hidden sm:block">37 sourates • Récitation Warsh 'an Nâfi'</p>
             </div>
-          </div>
+          </button>
 
           {/* Center Navigation for Desktop */}
           <nav className="hidden md:flex items-center gap-1.5">
@@ -99,12 +96,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Status Indicators */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Method & Sources Reference Button */}
             {onOpenStudyGroup && (
               <button
                 onClick={onOpenStudyGroup}
                 title="Méthode, Sources classiques & Règles Warsh"
+                aria-label="Méthode, sources classiques et règles Warsh"
                 className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C9A24B]/20 hover:bg-[#C9A24B]/30 border border-[#C9A24B]/50 text-[#FAF6EC] text-xs font-bold transition-all shadow-xs"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[#C9A24B]" />
@@ -117,6 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={onToggleTheme}
                 title={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+                aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
                 className="p-1.5 rounded-full bg-[#1F4D3D] hover:bg-white/10 text-[#FAF6EC] transition-all"
               >
                 {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-300" /> : <Moon className="w-3.5 h-3.5 text-stone-200" />}
@@ -150,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div
               id="progress-score-badge"
               title={`${progress.memorizedSurahIds.length} sur 37 sourates mémorisées`}
-              className="px-2.5 py-1 rounded-full bg-[#C9A24B] text-[#14332A] text-xs font-bold shadow-sm"
+              className="hidden sm:block px-2.5 py-1 rounded-full bg-[#C9A24B] text-[#14332A] text-xs font-bold shadow-sm"
             >
               <span>{progress.memorizedSurahIds.length}/37</span>
             </div>

@@ -2,7 +2,7 @@
 // (L'hébergement ai.studio n'envoie pas l'en-tête Service-Worker-Allowed : un script placé
 //  dans /app-cache/ ne pouvait contrôler que /app-cache/, donc aucune page — pas de hors-ligne.)
 
-const CACHE_VERSION = 'v8-20260923';
+const CACHE_VERSION = 'v9-20261221';
 const CACHE_NAME = `warsh-hifz-app-${CACHE_VERSION}`;
 const AUDIO_CACHE = 'warsh-audio-cache-v1';
 
