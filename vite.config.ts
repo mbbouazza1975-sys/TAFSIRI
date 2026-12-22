@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Chemins relatifs : l'appli marche à la racine (Netlify, AI Studio) comme dans un sous-dossier (GitHub Pages /TAFSIRI/).
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

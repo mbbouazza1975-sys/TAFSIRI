@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Hifz Warsh — retour au catalogue"
             className="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer select-none group text-left min-w-0"
           >
-            <img src="/icon.svg" alt="" width={48} height={48} className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-[#E5BE64]/40" />
+            <img src="icon.svg" alt="" width={48} height={48} className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl shadow-lg group-hover:scale-105 transition-transform shrink-0 border border-[#E5BE64]/40" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-black text-lg sm:text-xl tracking-normal font-sans whitespace-nowrap text-[#FAF6EC] flex items-center gap-1.5">

@@ -28,7 +28,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   // L'adresse où l'appli est réellement ouverte (Netlify, AI Studio…) : jamais un lien figé qui peut expirer.
-  const appUrl = window.location.origin + '/';
+  const appUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
 
   const handleCopyUrl = async (url: string, key: string) => {
     try { await navigator.clipboard.writeText(url); } catch { return; }
@@ -465,7 +465,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
           {/* Card 1: Built dist ready for deployment */}
           <a
-            href="/juz-amma-site-pre-a-publier.zip"
+            href="juz-amma-site-pre-a-publier.zip"
             download="juz-amma-site-pre-a-publier.zip"
             className="flex flex-col justify-between p-4 rounded-2xl bg-white dark:bg-[#16221C] border border-[#C9A24B]/40 hover:border-[#C9A24B] transition-all shadow-sm group hover:shadow-md"
           >
@@ -491,7 +491,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           {/* Card 2: Full Source code */}
           <a
-            href="/juz-amma-source.zip"
+            href="juz-amma-source.zip"
             download="juz-amma-source.zip"
             className="flex flex-col justify-between p-4 rounded-2xl bg-white dark:bg-[#16221C] border border-stone-200 dark:border-stone-800 hover:border-[#C9A24B] transition-all shadow-sm group hover:shadow-md"
           >

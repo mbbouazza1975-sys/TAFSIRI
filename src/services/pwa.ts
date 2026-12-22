@@ -24,7 +24,7 @@ export function registerAppServiceWorker() {
 
     // Service worker à la racine : il contrôle tout le site (hors-ligne)
     navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
+      .register('sw.js')
       .then(reg => {
         swRegistration = reg;
         console.log('[PWA] Service Worker registered successfully with scope:', reg.scope);

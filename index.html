@@ -8,7 +8,7 @@
     <meta property="og:title" content="Juz 'Amma Warsh - Mémorisation du Coran" />
     <meta property="og:description" content="Application PWA complète de mémorisation du Coran (Hifz) pour le Juz 'Amma (sourates 78 à 114) selon la récitation Warsh 'an Nâfi', avec audio hors-ligne, tajwîd et quiz." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/logo/hifz-warsh-partage.png" />
+    <meta property="og:image" content="logo/hifz-warsh-partage.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#14332A" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -16,9 +16,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Hifz Warsh" />
 
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   </head>
   <body class="bg-[#FAF6EC] dark:bg-[#121A16] text-[#14332A] dark:text-[#EAE6DB] antialiased selection:bg-[#C9A24B]/30 min-h-screen">
     <div id="root" class="min-h-screen flex flex-col"></div>
@@ -47,7 +47,7 @@
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        navigator.serviceWorker.register('sw.js')
           .then(function(reg) {
             if (reg) reg.update();
           })
